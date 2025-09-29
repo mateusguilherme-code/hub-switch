@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub x Switch - Redes de Computadores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#0b0b0b,#1c1c1c); color:#e7e7e7; line-height:1.6; }
+        header { background:#0f0f10; padding:20px 0; text-align:center; border-bottom:2px solid #bfa25a; box-shadow:0 4px 20px rgba(0,0,0,0.6); position:sticky; top:0; z-index:999; }
+        header h1 { color:#bfa25a; font-size:32px; letter-spacing:1px; }
+        nav { text-align:center; margin:10px 0 0 0; }
+        nav a { text-decoration:none; color:#bfa25a; margin:0 15px; font-weight:600; transition:0.3s; }
+        nav a:hover { color:#fff; }
+        .container { max-width:1100px; margin:auto; padding:20px; }
+        .section { background:rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding:25px; margin-bottom:25px; border-radius:16px; border-left:6px solid #bfa25a; box-shadow:0 6px 25px rgba(0,0,0,0.5); transition: transform 0.5s, box-shadow 0.5s, opacity 1s; opacity:0; transform:translateY(50px); }
+        .section.visible { opacity:1; transform:translateY(0); }
+        h2 { color:#bfa25a; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+        h2 i { color:#fff; }
+        p { margin-bottom:14px; }
+        .table-wrap { overflow-x:auto; border-radius:12px; background: rgba(255,255,255,0.05); padding:15px; border:1px solid rgba(191,162,90,0.2); box-shadow:0 6px 20px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s; }
+        .table-wrap:hover { transform:translateY(-3px); }
+        table { width:100%; border-collapse:collapse; min-width:720px; font-size:14px; }
+        thead th { position:sticky; top:0; background: rgba(11,11,11,0.9); padding:14px 16px; text-align:left; font-size:14px; color:#bfa25a; border-bottom:2px solid #bfa25a; }
+        tbody td { padding:14px 16px; color:#e8e8e8; border-top:1px solid rgba(191,162,90,0.2); vertical-align:top; transition: background 0.3s, color 0.3s; }
+        tbody tr:hover td { background: linear-gradient(90deg, rgba(191,162,90,0.1), rgba(255,255,255,0.02)); color:#fff; }
+        @media (max-width:760px){ table{min-width:0} thead{display:none} tbody td{display:block;padding:12px} tbody td::before{content:attr(data-label);display:block;font-weight:600;color:#bfa25a;margin-bottom:6px} }
+        footer { text-align:center; padding:20px 0; margin-top:30px; color:#9aa0a6; border-top:1px solid rgba(191,162,90,0.2); }
+        .btn-top { position: fixed; bottom: 20px; right: 20px; background:#bfa25a; color:#0b0b0b; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 6px 15px rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; gap:8px; transition:0.3s; }
+        .btn-top:hover { background:#fff; color:#bfa25a; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-network-wired"></i> Hub x Switch</h1>
+    <nav>
+        <a href="#hub">Hub</a>
+        <a href="#switch">Switch</a>
+        <a href="#diferença">Diferenças</a>
+        <a href="#tabela">Tabela</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="section" id="hub">
+        <h2><i class="fas fa-circle"></i> Funções do Hub</h2>
+        <p>O hub conecta múltiplos computadores em uma rede local (LAN) de forma simples e sem inteligência. Ele retransmite todos os pacotes recebidos para todas as portas, aumentando o tráfego e gerando colisões.</p>
+        <p>Todos os dispositivos conectados compartilham a mesma largura de banda, podendo tornar a rede lenta com muitos dispositivos transmitindo simultaneamente.</p>
+    </div>
+
+    <div class="section" id="switch">
+        <h2><i class="fas fa-circle-notch"></i> Funções do Switch</h2>
+        <p>O switch conecta dispositivos em uma LAN de forma inteligente. Ele analisa os endereços MAC e encaminha os pacotes apenas para a porta correta, diminuindo o tráfego desnecessário.</p>
+        <p>Cada porta do switch tem seu próprio domínio de colisão, garantindo melhor desempenho. Switches avançados permitem criar VLANs para segmentação e maior segurança da rede.</p>
+    </div>
+
+    <div class="section" id="diferença">
+        <h2><i class="fas fa-exchange-alt"></i> Diferenças entre Hub e Switch</h2>
+        <p>A principal diferença é que o hub envia dados para todas as portas, enquanto o switch envia apenas para o destino correto. O hub atua na camada física (Camada 1) e o switch na camada de enlace (Camada 2), podendo também ter funções de roteamento em switches de camada 3.</p>
+    </div>
+
+    <div class="section" id="tabela">
+        <h2><i class="fas fa-table"></i> Tabela Comparativa</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Hub</th>
+                        <th>Switch</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Característica">Função</td>
+                        <td data-label="Hub">Conecta dispositivos sem inteligência, retransmitindo para todas as portas.</td>
+                        <td data-label="Switch">Encaminha pacotes de forma inteligente usando endereços MAC.</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Característica">Camada OSI</td>
+                        <td data-label="Hub">Camada 1 (Física)</td>
+                        <td data-label="Switch">Camada 2 (Enlace), alguns de Camada 3 com roteamento.</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Característica">Domínio de colisão</td>
+                        <td data-label="Hub">Único para todos os dispositivos</td>
+                        <td data-label="Switch">Cada porta tem seu domínio</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Característica">Largura de banda</td>
+                        <td data-label="Hub">Compartilhada entre todos</td>
+                        <td data-label="Switch">Dedicada por porta</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Característica">Desempenho</td>
+                        <td data-label="Hub">Mais lento, colisões frequentes</td>
+                        <td data-label="Switch">Mais rápido, eficiente e seguro</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Característica">Uso atual</td>
+                        <td data-label="Hub">Quase em desuso</td>
+                        <td data-label="Switch">Padrão em LANs modernas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a href="#" class="btn-top"><i class="fas fa-arrow-up"></i>Topo</a>
+
+<footer>
+    &copy; 2025 Redes de Computadores - Hub x Switch
+</footer>
+
+<script>
+    // Animação de scroll para as seções
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
