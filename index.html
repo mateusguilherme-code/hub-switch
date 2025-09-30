@@ -3,48 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprenda sobre Hub e Switch em redes de computadores. Diferenças, funções e tabela comparativa para entender esses dispositivos essenciais.">
     <title>Hub x Switch - Redes de Computadores</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin:0; padding:0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#0b0b0b,#1c1c1c); color:#e7e7e7; line-height:1.6; }
-        header { background:#0f0f10; padding:20px 0; text-align:center; border-bottom:2px solid #bfa25a; box-shadow:0 4px 20px rgba(0,0,0,0.6); position:sticky; top:0; z-index:999; }
-        header h1 { color:#bfa25a; font-size:32px; letter-spacing:1px; }
-        nav { text-align:center; margin:10px 0 0 0; }
-        nav a { text-decoration:none; color:#bfa25a; margin:0 15px; font-weight:600; transition:0.3s; }
-        nav a:hover { color:#fff; }
-        .container { max-width:1100px; margin:auto; padding:20px; }
-        .section { background:rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding:25px; margin-bottom:25px; border-radius:16px; border-left:6px solid #bfa25a; box-shadow:0 6px 25px rgba(0,0,0,0.5); transition: transform 0.5s, box-shadow 0.5s, opacity 1s; opacity:0; transform:translateY(50px); }
-        .section.visible { opacity:1; transform:translateY(0); }
-        h2 { color:#bfa25a; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
-        h2 i { color:#fff; }
-        p { margin-bottom:14px; }
-        .table-wrap { overflow-x:auto; border-radius:12px; background: rgba(255,255,255,0.05); padding:15px; border:1px solid rgba(191,162,90,0.2); box-shadow:0 6px 20px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s; }
-        .table-wrap:hover { transform:translateY(-3px); }
-        table { width:100%; border-collapse:collapse; min-width:720px; font-size:14px; }
-        thead th { position:sticky; top:0; background: rgba(11,11,11,0.9); padding:14px 16px; text-align:left; font-size:14px; color:#bfa25a; border-bottom:2px solid #bfa25a; }
-        tbody td { padding:14px 16px; color:#e8e8e8; border-top:1px solid rgba(191,162,90,0.2); vertical-align:top; transition: background 0.3s, color 0.3s; }
-        tbody tr:hover td { background: linear-gradient(90deg, rgba(191,162,90,0.1), rgba(255,255,255,0.02)); color:#fff; }
-        @media (max-width:760px){ table{min-width:0} thead{display:none} tbody td{display:block;padding:12px} tbody td::before{content:attr(data-label);display:block;font-weight:600;color:#bfa25a;margin-bottom:6px} }
-        footer { text-align:center; padding:20px 0; margin-top:30px; color:#9aa0a6; border-top:1px solid rgba(191,162,90,0.2); }
-        .btn-top { position: fixed; bottom: 20px; right: 20px; background:#bfa25a; color:#0b0b0b; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:600; box-shadow:0 6px 15px rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; gap:8px; transition:0.3s; }
-        .btn-top:hover { background:#fff; color:#bfa25a; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
     <h1><i class="fas fa-network-wired"></i> Hub x Switch</h1>
     <nav>
+        <a href="#intro">Introdução</a>
         <a href="#hub">Hub</a>
         <a href="#switch">Switch</a>
         <a href="#diferença">Diferenças</a>
         <a href="#tabela">Tabela</a>
     </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema"></button>
 </header>
 
 <div class="container">
+    <div class="section" id="intro">
+        <h2><i class="fas fa-info-circle"></i> Introdução</h2>
+        <p>Bem-vindo ao guia sobre Hub e Switch em redes de computadores. Aqui, você aprenderá as diferenças fundamentais entre esses dois dispositivos essenciais para redes locais (LANs). Entenda como eles funcionam, suas vantagens e desvantagens, e por que o switch é o padrão atual.</p>
+    </div>
+
     <div class="section" id="hub">
         <h2><i class="fas fa-circle"></i> Funções do Hub</h2>
         <p>O hub conecta múltiplos computadores em uma rede local (LAN) de forma simples e sem inteligência. Ele retransmite todos os pacotes recebidos para todas as portas, aumentando o tráfego e gerando colisões.</p>
@@ -116,19 +100,7 @@
     &copy; 2025 Redes de Computadores - Hub x Switch
 </footer>
 
-<script>
-    // Animação de scroll para as seções
-    const sections = document.querySelectorAll('.section');
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if(entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.2 });
-
-    sections.forEach(section => observer.observe(section));
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
